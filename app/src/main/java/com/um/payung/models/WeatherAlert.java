@@ -2,12 +2,12 @@ package com.um.payung.models;
 
 public class WeatherAlert {
     private String id;
-    private String type;        // RAIN / STORM / HAZE
+    private String type;        // RAIN / STORM / HAZE / OTHER
     private String title;
     private String message;
-    private String severity;    // LOW / MEDIUM / HIGH
+    private String severity;    // LOW / MEDIUM / HIGH / UNKNOWN
     private int apiValue;
-    private String source;      // MET / APIMS
+    private String source;      // MET / DOE APIMS
     private long issuedAt;
     private long expiresAt;
 
