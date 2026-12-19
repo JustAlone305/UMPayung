@@ -44,3 +44,4 @@ Thumbs.db
 # External native build folder
 .externalNativeBuild
 .cxx/
+google-services.json
