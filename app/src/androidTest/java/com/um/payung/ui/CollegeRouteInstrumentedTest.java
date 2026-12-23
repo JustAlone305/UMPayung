@@ -208,6 +208,25 @@ public class CollegeRouteInstrumentedTest {
         return report;
     }
 
+    @Test
+    public void walkingProgressFollowsTheRouteAndRequiresAccurateArrival() {
+        GeoPoint start = new GeoPoint(3.12, 101.650);
+        GeoPoint turn = new GeoPoint(3.12, 101.651);
+        GeoPoint finish = new GeoPoint(3.121, 101.651);
+        List<GeoPoint> path = List.of(start, turn, finish);
+        var beginning = WalkingRouteProgress.from(path, start);
+        var middle = WalkingRouteProgress.from(path, turn);
+        var offRoute = WalkingRouteProgress.from(path, new GeoPoint(3.119, 101.651));
+        var ending = WalkingRouteProgress.from(path, finish);
+        assertTrue(beginning.remainingMeters > 210);
+        assertTrue(middle.remainingMeters > 100 && middle.remainingMeters < 120);
+        assertFalse(middle.isOffRoute(10));
+        assertTrue(offRoute.isOffRoute(10));
+        assertFalse(offRoute.hasArrived(10));
+        assertTrue(ending.hasArrived(10));
+        assertFalse(ending.hasArrived(40));
+    }
+
     private static List<String> nodeIds(List<CampusNode> nodes) {
         return nodes.stream().map(CampusNode::getId).collect(Collectors.toList());
     }

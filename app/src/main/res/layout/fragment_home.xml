@@ -34,6 +34,7 @@
             <com.google.android.material.button.MaterialButton android:id="@+id/map_zoom_out" android:layout_width="44dp" android:layout_height="44dp" style="@style/PayungCardButton" android:minWidth="44dp" android:minHeight="44dp" android:gravity="center" android:padding="0dp" android:layout_marginStart="4dp" android:text="−" android:contentDescription="@string/map_zoom_out"/>
             <com.google.android.material.button.MaterialButton android:id="@+id/map_zoom_in" android:layout_width="44dp" android:layout_height="44dp" style="@style/PayungCardButton" android:minWidth="44dp" android:minHeight="44dp" android:gravity="center" android:padding="0dp" android:layout_marginStart="4dp" android:text="+" android:contentDescription="@string/map_zoom_in"/>
         </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/map_navigation_recenter" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_gravity="bottom|start" android:layout_margin="6dp" style="@style/PayungCardButton" app:icon="@drawable/ic_payung_pin" android:text="@string/map_navigation_recenter" android:visibility="gone"/>
         <TextView android:id="@+id/map_attribution" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:text="@string/map_attribution" android:layout_gravity="bottom|end" android:paddingHorizontal="5dp" android:paddingVertical="3dp" android:background="@drawable/payung_white_pill" android:clickable="true" android:focusable="true" android:textSize="10sp"/>
     </FrameLayout>
 
@@ -42,6 +43,8 @@
         <TextView android:id="@+id/map_detour_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroLabel" android:text="@string/payung_route_title" android:visibility="gone" android:textAllCaps="true"/>
         <TextView android:id="@+id/map_place_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroBody" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
         <TextView android:id="@+id/map_route_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroBody" android:text="@string/map_loading" android:accessibilityLiveRegion="polite"/>
+        <TextView android:id="@+id/map_navigation_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroBody" android:textStyle="bold" android:textColor="@color/payung_on_primary" android:layout_marginTop="4dp" android:accessibilityLiveRegion="polite" android:visibility="gone"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/map_navigation" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" style="@style/PayungButton" android:text="@string/map_navigation_start" app:icon="@drawable/ic_payung_pin" app:iconGravity="textStart" app:iconTint="@color/payung_on_primary" android:visibility="gone"/>
     </LinearLayout>
 
 

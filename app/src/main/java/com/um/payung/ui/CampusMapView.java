@@ -85,6 +85,11 @@ public class CampusMapView extends View {
     private List<GeoPoint> savedRoute = Collections.emptyList();
     private List<GeoPoint> displayedRoute = Collections.emptyList();
     private boolean frameRoute;
+    private boolean trackingGps;
+    private boolean followingGps;
+    private GeoPoint gpsPosition;
+    private float gpsAccuracy;
+    private boolean savedRouteBlocked;
     private Consumer<CharSequence> routeStatus = ignored -> {};
     private double minLat = Double.POSITIVE_INFINITY;
     private double minLon = Double.POSITIVE_INFINITY;
@@ -112,7 +117,7 @@ public class CampusMapView extends View {
                     performClick();
                     if (reportPointListener != null) {
                         pickReportPoint(event.getX(), event.getY());
-                    } else if (!selectHazard(event.getX(), event.getY())
+                    } else if (!selectHazard(event.getX(), event.getY()) && !trackingGps
                             && !selectPlaceLabel(event.getX(), event.getY())) {
                         selectNearestRoad(event.getX(), event.getY());
                     }
@@ -125,6 +130,7 @@ public class CampusMapView extends View {
                                     float distanceX, float distanceY) {
                 if (!multiTouch) {
                     frameRoute = false;
+                    followingGps = false;
                     offsetX -= distanceX;
                     offsetY -= distanceY;
                     constrainPan();
@@ -153,6 +159,7 @@ public class CampusMapView extends View {
 
     public void fitCampus() {
         frameRoute = false;
+        followingGps = false;
         zoom = 1f;
         offsetX = 0;
         offsetY = 0;
@@ -161,6 +168,7 @@ public class CampusMapView extends View {
 
     void showLocation(double latitude, double longitude) {
         frameRoute = false;
+        followingGps = false;
         zoom = 2.2f;
         offsetX = 0;
         offsetY = 0;
@@ -191,7 +199,7 @@ public class CampusMapView extends View {
         return true;
     }
 
-    private boolean isWithinBasemap(double latitude, double longitude) {
+    boolean isWithinBasemap(double latitude, double longitude) {
         return basemap != null && latitude >= minLat && latitude <= maxLat
                 && longitude >= minLon && longitude <= maxLon;
     }
@@ -251,6 +259,7 @@ public class CampusMapView extends View {
     private void zoomAround(float factor, float focusX, float focusY) {
         if (!hasMap()) return;
         frameRoute = false;
+        followingGps = false;
         float next = Math.max(1f, Math.min(MAX_ZOOM, zoom * factor));
         float ratio = next / zoom;
         float x = focusX - getWidth() / 2f;
@@ -274,7 +283,8 @@ public class CampusMapView extends View {
     @Override
     protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         super.onSizeChanged(width, height, oldWidth, oldHeight);
-        if (frameRoute && !displayedRoute.isEmpty()) fitWalkingRoute();
+        if (followingGps && gpsPosition != null) centerGps();
+        else if (frameRoute && !displayedRoute.isEmpty()) fitWalkingRoute();
         else constrainPan();
     }
 
@@ -458,11 +468,12 @@ public class CampusMapView extends View {
         List<GeoPoint> previousDisplay = displayedRoute;
         route = Collections.emptyList();
         displayedRoute = Collections.emptyList();
+        savedRouteBlocked = false;
         if (isShowingSavedRoute()) {
             displayedRoute = savedRoute;
+            savedRouteBlocked = live && SavedRoute.isInterrupted(savedRoute, hazards);
             if (!live) show(R.string.saved_route_status_unavailable);
-            else show(SavedRoute.isInterrupted(savedRoute, hazards)
-                    ? R.string.saved_route_interrupted : R.string.saved_route_clear);
+            else show(savedRouteBlocked ? R.string.saved_route_interrupted : R.string.saved_route_clear);
         } else if (graph == null || graph.edges.isEmpty()) {
             show(R.string.map_loading);
         } else if (selectionMessage != 0 && destination == null) {
@@ -498,8 +509,56 @@ public class CampusMapView extends View {
                 show(R.string.map_no_route);
             }
         }
-        if (frameRoute && displayedRoute != previousDisplay && !displayedRoute.isEmpty()) fitWalkingRoute();
+        if (followingGps && gpsPosition != null) centerGps();
+        else if (frameRoute && displayedRoute != previousDisplay && !displayedRoute.isEmpty()) fitWalkingRoute();
         invalidate();
+    }
+
+    List<GeoPoint> navigableRoute() {
+        return live && !savedRouteBlocked && displayedRoute.size() >= 2
+                ? displayedRoute : Collections.emptyList();
+    }
+
+    void setGpsTracking(boolean enabled) {
+        trackingGps = enabled;
+        if (enabled) followGps();
+        else {
+            followingGps = false;
+            clearGpsPosition();
+        }
+    }
+
+    void followGps() {
+        followingGps = true;
+        frameRoute = false;
+        if (gpsPosition != null) {
+            zoom = Math.max(3.2f, zoom);
+            centerGps();
+            invalidate();
+        }
+    }
+
+    void setGpsPosition(GeoPoint position, float accuracy) {
+        boolean firstFix = gpsPosition == null;
+        gpsPosition = position;
+        gpsAccuracy = accuracy;
+        if (followingGps) {
+            if (firstFix) zoom = Math.max(3.2f, zoom);
+            centerGps();
+        }
+        invalidate();
+    }
+
+    void clearGpsPosition() {
+        gpsPosition = null;
+        invalidate();
+    }
+
+    private void centerGps() {
+        double scale = scale();
+        offsetX += getWidth() / 2f - x(gpsPosition.getLongitude(), scale);
+        offsetY += getHeight() / 2f - y(gpsPosition.getLatitude(), scale);
+        constrainPan();
     }
 
     private void fitWalkingRoute() {
@@ -573,6 +632,7 @@ public class CampusMapView extends View {
         }
         if (historicalHazards == null) {
             drawFloodAreas(canvas, scale);
+            drawGpsAccuracy(canvas, scale);
             if (displayedRoute.size() > 1) drawWalkingRoute(canvas, scale);
         }
         if (basemap != null) drawPlaces(canvas, scale);
@@ -615,6 +675,21 @@ public class CampusMapView extends View {
             paint.setColor(Color.rgb(175, 35, 44));
             canvas.drawCircle(px, py, radius, paint);
         }
+        if (gpsPosition != null) {
+            float px = x(gpsPosition.getLongitude(), scale);
+            float py = y(gpsPosition.getLatitude(), scale);
+            paint.setColor(Color.WHITE);
+            canvas.drawCircle(px, py, 10 * density(), paint);
+            paint.setColor(Color.rgb(0, 113, 206));
+            canvas.drawCircle(px, py, 7 * density(), paint);
+        }
+    }
+
+    private void drawGpsAccuracy(Canvas canvas, double scale) {
+        if (gpsPosition == null || !Float.isFinite(gpsAccuracy)) return;
+        float radius = (float) (gpsAccuracy * scale / DEGREE_METERS);
+        paint.setColor(Color.argb(44, 0, 113, 206));
+        canvas.drawCircle(x(gpsPosition.getLongitude(), scale), y(gpsPosition.getLatitude(), scale), radius, paint);
     }
 
     private void drawWalkingRoute(Canvas canvas, double scale) {

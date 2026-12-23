@@ -1,6 +1,8 @@
 package com.um.payung.ui;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -13,8 +15,12 @@ import android.widget.ListView;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
+import androidx.lifecycle.Lifecycle;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
@@ -51,6 +57,18 @@ public class HomeFragment extends Fragment {
     private ListenerRegistration ownReports;
     private boolean savingRoute;
     private ListenerRegistration environment;
+    private WalkingNavigation navigation;
+    private final ActivityResultLauncher<String[]> navigationPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestMultiplePermissions(), permissions -> {
+                if (navigation == null) return;
+                if (Boolean.TRUE.equals(permissions.get(Manifest.permission.ACCESS_FINE_LOCATION))) {
+                    if (getViewLifecycleOwner().getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
+                        navigation.start();
+                    }
+                } else {
+                    navigation.message(R.string.map_navigation_permission);
+                }
+            });
 
     public HomeFragment() {
         super(R.layout.fragment_home);
@@ -59,6 +77,18 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, Bundle state) {
         CampusMapView map = view.findViewById(R.id.campus_map);
+        navigation = new WalkingNavigation(view, map);
+        view.findViewById(R.id.map_navigation).setOnClickListener(button -> {
+            if (navigation.isTracking()) {
+                navigation.stop();
+            } else if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
+                    == PackageManager.PERMISSION_GRANTED) {
+                navigation.start();
+            } else {
+                navigationPermission.launch(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION});
+            }
+        });
         TextView freshness = view.findViewById(R.id.map_freshness);
         TextView route = view.findViewById(R.id.map_route_status);
         TextView placeName = view.findViewById(R.id.map_place_name);
@@ -80,6 +110,7 @@ public class HomeFragment extends Fragment {
             boolean savedRoute = map.isShowingSavedRoute();
             detourTitle.setText(savedRoute ? R.string.saved_route_title : R.string.payung_route_title);
             detourTitle.setVisibility(savedRoute || !map.currentRoute().isEmpty() ? View.VISIBLE : View.GONE);
+            if (navigation != null) navigation.onRouteChanged();
         });
         map.setPlaceSelectionListener((start, destination) -> {
             List<String> endpoints = new ArrayList<>(2);
@@ -371,7 +402,15 @@ public class HomeFragment extends Fragment {
     }
 
     @Override
+    public void onStop() {
+        if (navigation != null) navigation.stop();
+        super.onStop();
+    }
+
+    @Override
     public void onDestroyView() {
+        if (navigation != null) navigation.stop();
+        navigation = null;
         savingRoute = false;
         if (hazards != null) hazards.remove();
         if (pendingFloods != null) pendingFloods.remove();

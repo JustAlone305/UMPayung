@@ -38,4 +38,17 @@
     <string name="map_route_start_pin">Start</string>
     <string name="map_route_finish_pin">Finish</string>
     <string name="map_route_saving">Saving your route…</string>
+    <string name="map_navigation_start">Start navigation</string>
+    <string name="map_navigation_stop">Stop navigation</string>
+    <string name="map_navigation_recenter">Center on me</string>
+    <string name="map_navigation_waiting">Getting your GPS location…</string>
+    <string name="map_navigation_signal_lost">GPS signal unavailable. Waiting for a fresh location…</string>
+    <string name="map_navigation_low_accuracy">GPS accuracy is low. Waiting for a better fix…</string>
+    <string name="map_navigation_outside">You’re outside the campus map. Navigation will show your position when you enter it.</string>
+    <string name="map_navigation_off_route">Off the selected route · about %1$d m away</string>
+    <string name="map_navigation_remaining">Walking navigation · about %1$d m remaining</string>
+    <string name="map_navigation_arrived">You’ve reached your destination.</string>
+    <string name="map_navigation_permission">Allow precise location to start navigation.</string>
+    <string name="map_navigation_unavailable">Couldn’t start GPS tracking. Check that location is on.</string>
+    <string name="map_navigation_route_changed">Navigation ended because a current walking route is unavailable.</string>
 </resources>

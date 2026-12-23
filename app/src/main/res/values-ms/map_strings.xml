@@ -36,4 +36,17 @@
     <string name="map_route_start_pin">Mula</string>
     <string name="map_route_finish_pin">Destinasi</string>
     <string name="map_route_saving">Menyimpan laluan anda…</string>
+    <string name="map_navigation_start">Mula navigasi</string>
+    <string name="map_navigation_stop">Henti navigasi</string>
+    <string name="map_navigation_recenter">Pusatkan pada saya</string>
+    <string name="map_navigation_waiting">Mendapatkan lokasi GPS anda…</string>
+    <string name="map_navigation_signal_lost">Isyarat GPS tidak tersedia. Menunggu lokasi terkini…</string>
+    <string name="map_navigation_low_accuracy">Ketepatan GPS rendah. Menunggu lokasi lebih tepat…</string>
+    <string name="map_navigation_outside">Anda berada di luar peta kampus. Lokasi anda akan dipaparkan apabila anda memasuki kawasan peta.</string>
+    <string name="map_navigation_off_route">Di luar laluan yang dipilih · kira-kira %1$d m</string>
+    <string name="map_navigation_remaining">Navigasi berjalan kaki · baki kira-kira %1$d m</string>
+    <string name="map_navigation_arrived">Anda telah tiba di destinasi.</string>
+    <string name="map_navigation_permission">Benarkan lokasi tepat untuk memulakan navigasi.</string>
+    <string name="map_navigation_unavailable">Penjejakan GPS tidak dapat dimulakan. Semak tetapan lokasi.</string>
+    <string name="map_navigation_route_changed">Navigasi dihentikan kerana laluan semasa tidak tersedia.</string>
 </resources>
