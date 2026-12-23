@@ -10,11 +10,17 @@ import org.json.JSONObject;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class CampusGraphParser {
+    private static final List<String> WALKING_EXCLUSIONS = Arrays.asList(
+            "motorway", "motorway_link", "trunk", "trunk_link", "construction", "proposed",
+            "corridor", "bus_stop", "raceway");
+    private static final List<String> FOOT_ALLOWED = Arrays.asList("yes", "designated", "permissive", "official");
+    private static final List<String> ACCESS_RESTRICTED = Arrays.asList("no", "private", "customers");
 
     public static class GraphData {
         public final Map<String, CampusNode> nodes;
@@ -60,6 +66,7 @@ public class CampusGraphParser {
                 for (int i = 0; i < elements.length(); i++) {
                     JSONObject item = elements.getJSONObject(i);
                     if ("way".equals(item.optString("type"))) {
+                        if (!allowsWalking(item.optJSONObject("tags"))) continue;
                         String wayId = String.valueOf(item.getLong("id"));
                         JSONArray nodeIds = item.getJSONArray("nodes");
 
@@ -85,8 +92,10 @@ public class CampusGraphParser {
             // Handle GeoJSON format ("features")
             else if (root.has("features")) {
                 JSONArray features = root.getJSONArray("features");
+                Map<String, CampusNode> junctions = new HashMap<>();
                 for (int i = 0; i < features.length(); i++) {
                     JSONObject feature = features.getJSONObject(i);
+                    if (!allowsWalking(feature.optJSONObject("properties"))) continue;
                     JSONObject geometry = feature.getJSONObject("geometry");
                     String type = geometry.getString("type");
 
@@ -104,11 +113,12 @@ public class CampusGraphParser {
                             String idA = "N_" + i + "_" + j;
                             String idB = "N_" + i + "_" + (j + 1);
 
-                            nodeMap.putIfAbsent(idA, new CampusNode(idA, latA, lonA));
-                            nodeMap.putIfAbsent(idB, new CampusNode(idB, latB, lonB));
+                            CampusNode a = addJunction(junctions, nodeMap, idA, latA, lonA);
+                            CampusNode b = addJunction(junctions, nodeMap, idB, latB, lonB);
+                            if (a == b) continue;
 
                             double distance = calculateHaversine(latA, lonA, latB, lonB);
-                            edgeList.add(new CampusEdge("E_" + i + "_" + j, idA, idB, distance));
+                            edgeList.add(new CampusEdge("E_" + i + "_" + j, a.getId(), b.getId(), distance));
                         }
                     }
                 }
@@ -119,6 +129,27 @@ public class CampusGraphParser {
         }
 
         return new GraphData(nodeMap, edgeList);
+    }
+
+    private static CampusNode addJunction(Map<String, CampusNode> junctions,
+                                           Map<String, CampusNode> nodes, String id,
+                                           double latitude, double longitude) {
+        // The GeoJSON export omits OSM node IDs. Join ways at shared vertices,
+        // and keep the old vertex IDs as aliases for saved places.
+        String coordinate = latitude + "," + longitude;
+        CampusNode node = junctions.computeIfAbsent(coordinate,
+                ignored -> new CampusNode(id, latitude, longitude));
+        nodes.put(id, node);
+        return node;
+    }
+
+    private static boolean allowsWalking(JSONObject tags) {
+        if (tags == null) return true;
+        String highway = tags.optString("highway");
+        String foot = tags.optString("foot");
+        return !WALKING_EXCLUSIONS.contains(highway) && !"yes".equals(tags.optString("indoor"))
+                && !ACCESS_RESTRICTED.contains(foot) && !"use_sidepath".equals(foot)
+                && (FOOT_ALLOWED.contains(foot) || !ACCESS_RESTRICTED.contains(tags.optString("access")));
     }
 
     private static double calculateHaversine(double lat1, double lon1, double lat2, double lon2) {

@@ -1,15 +1,53 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="12dp" android:paddingBottom="10dp" android:background="@color/payung_canvas">
 
-    <TextView
-        android:id="@+id/text_home"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/placeholder_home"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-</FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/payung_icon_tile" android:src="@drawable/ic_payung_shield" android:padding="9dp" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:gravity="center_vertical" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungLabel" android:text="@string/payung_brand" android:textAllCaps="true"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungTitle" android:text="@string/app_name"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/map_weather" android:layout_width="48dp" android:layout_height="48dp" style="@style/PayungIconButton" app:icon="@drawable/ic_payung_bell" app:iconTint="@color/payung_primary" android:contentDescription="@string/payung_alerts"/>
+    </LinearLayout>
+
+
+    <Space android:layout_width="match_parent" android:layout_height="10dp"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/map_places" android:layout_width="match_parent" android:layout_height="48dp" style="@style/PayungCardButton" android:text="@string/payung_where" app:icon="@drawable/ic_payung_search" android:enabled="false"/>
+    <Space android:layout_width="match_parent" android:layout_height="7dp"/>
+
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/map_hazard_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/PayungLabel" android:background="@drawable/payung_pill" android:paddingHorizontal="10dp" android:paddingVertical="6dp" android:visibility="gone" android:layout_marginEnd="6dp"/>
+        <TextView android:id="@+id/map_freshness" android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:text="@string/map_unavailable" android:layout_weight="1" android:textSize="11sp" android:accessibilityLiveRegion="polite"/>
+    </LinearLayout>
+
+
+    <TextView android:id="@+id/map_confirmed_flood_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:textColor="@color/payung_flood_ink" android:text="@string/map_confirmed_flood_legend" android:visibility="gone"/>
+    <TextView android:id="@+id/map_pending_flood_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:textColor="@color/payung_flood_ink" android:text="@string/map_pending_flood_legend" android:visibility="gone"/>
+
+    <TextView android:id="@+id/map_pending_hazard_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:textColor="@color/payung_flood_ink" android:text="@string/map_pending_hazard_legend" android:visibility="gone"/>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="120dp" android:layout_marginVertical="8dp" android:background="@drawable/payung_map_clip" android:clipToOutline="true">
+        <com.um.payung.ui.CampusMapView android:id="@+id/campus_map" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@string/title_home"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_gravity="top|end" android:layout_margin="6dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/map_fit" android:layout_width="wrap_content" android:layout_height="44dp" style="@style/PayungCardButton" android:text="@string/map_fit" android:minHeight="44dp" android:textSize="11sp" android:paddingHorizontal="9dp"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/map_zoom_out" android:layout_width="44dp" android:layout_height="44dp" style="@style/PayungCardButton" android:minWidth="44dp" android:minHeight="44dp" android:gravity="center" android:padding="0dp" android:layout_marginStart="4dp" android:text="−" android:contentDescription="@string/map_zoom_out"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/map_zoom_in" android:layout_width="44dp" android:layout_height="44dp" style="@style/PayungCardButton" android:minWidth="44dp" android:minHeight="44dp" android:gravity="center" android:padding="0dp" android:layout_marginStart="4dp" android:text="+" android:contentDescription="@string/map_zoom_in"/>
+        </LinearLayout>
+        <TextView android:id="@+id/map_attribution" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:text="@string/map_attribution" android:layout_gravity="bottom|end" android:paddingHorizontal="5dp" android:paddingVertical="3dp" android:background="@drawable/payung_white_pill" android:clickable="true" android:focusable="true" android:textSize="10sp"/>
+    </FrameLayout>
+
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/payung_hero" android:padding="14dp" android:orientation="vertical">
+        <TextView android:id="@+id/map_detour_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroLabel" android:text="@string/payung_route_title" android:visibility="gone" android:textAllCaps="true"/>
+        <TextView android:id="@+id/map_place_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroBody" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
+        <TextView android:id="@+id/map_route_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroBody" android:text="@string/map_loading" android:accessibilityLiveRegion="polite"/>
+    </LinearLayout>
+
+
+    <TextView android:id="@+id/map_environment" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:text="@string/environment_unavailable" android:background="@drawable/payung_notice" android:layout_marginTop="7dp" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:maxLines="2" android:ellipsize="end" android:textSize="11sp" android:textColor="@color/payung_amber_ink"/>
+
+
+    <Space android:layout_width="match_parent" android:layout_height="7dp"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/map_actions" android:layout_width="match_parent" android:layout_height="48dp" style="@style/PayungButton" android:text="@string/payung_route_and_places" app:icon="@drawable/ic_payung_route" app:iconGravity="textStart" app:iconTint="@color/payung_on_primary"/>
+</LinearLayout>

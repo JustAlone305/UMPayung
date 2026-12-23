@@ -1,0 +1,41 @@
+<resources>
+    <string name="map_different_destination">Choose a different destination.</string>
+    <string name="map_selected_destination">Destination: %1$s</string>
+    <string name="map_selected_start">Start: %1$s</string>
+    <string name="map_place_label">%1$s · %2$s</string>
+    <string name="map_off_campus_college">%1$s · %2$s\nOff campus · Petaling Jaya</string>
+    <string name="map_official">Official UM map</string>
+    <string name="map_attribution" translatable="false">© OpenStreetMap contributors</string>
+    <string name="map_fit">Fit map</string>
+    <string name="map_zoom_out">Zoom out</string>
+    <string name="map_zoom_in">Zoom in</string>
+    <string name="map_loading">Loading campus roads…</string>
+    <string name="map_sign_in">Sign in to see verified hazards.</string>
+    <string name="map_unavailable">Live hazard data unavailable. Campus roads are available offline.</string>
+    <string name="map_updated">Hazards updated %1$s</string>
+    <string name="map_select_start">Tap your starting place or road.</string>
+    <string name="map_select_destination">Tap your destination or road.</string>
+    <string name="map_route_unavailable">Routing requires current hazard data.</string>
+    <string name="map_no_route">No route found around the current hazards.</string>
+    <string name="map_route_distance">Suggested walk · %1$d m</string>
+    <string name="map_clear_route">Clear route</string>
+    <string name="map_save_route">Save route for interruption alerts</string>
+    <string name="map_route_saved">Route saved. Open it in Profile → Saved route.</string>
+    <string name="map_route_save_error">Could not save the route. Check your connection and try again.</string>
+    <string name="map_places">Campus places</string>
+    <string name="map_place_search">Search faculties, gates or colleges</string>
+    <string name="map_place_empty">No campus places found.</string>
+    <string name="map_place_not_connected">No nearby mapped walking route to this place.</string>
+    <string name="saved_route_title">Saved route</string>
+    <string name="saved_route_alert_channel">Saved route alerts</string>
+    <string name="saved_route_interrupted">A verified hazard affects your saved route. Check the map before leaving.</string>
+    <string name="saved_route_clear">No verified hazards on your saved route.</string>
+    <string name="saved_route_status_unavailable">Current hazard data is unavailable.</string>
+    <string name="saved_route_empty">You haven’t saved a route yet. Choose a start and destination, then use Save route for interruption alerts in the map menu.</string>
+    <string name="saved_route_loading">Looking for your saved route…</string>
+    <string name="saved_route_plan">Plan a route</string>
+    <string name="saved_route_load_error">Could not load your saved route.</string>
+    <string name="map_route_start_pin">Start</string>
+    <string name="map_route_finish_pin">Finish</string>
+    <string name="map_route_saving">Saving your route…</string>
+</resources>

@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="72dp" android:viewportWidth="320" android:viewportHeight="72">
+    <path android:pathData="M1,61L41,47L73,59L126,25L175,51L224,24L267,46L319,11 M1,51L41,36L73,48L126,14L175,41L224,13L267,34L319,1 M1,71L41,59L73,70L126,37L175,63L224,36L267,58L319,23" android:strokeColor="@color/payung_hero_line" android:strokeWidth="1.2" android:fillColor="@android:color/transparent"/>
+    <path android:pathData="M41,47L73,59L126,25L175,51L224,24L267,46L300,24" android:strokeColor="@color/payung_accent" android:strokeWidth="2.4" android:strokeLineCap="round" android:fillColor="@android:color/transparent"/>
+    <path android:pathData="M45,47a4,4 0,1 0,-8,0a4,4 0,1 0,8,0" android:fillColor="@color/payung_accent"/>
+    <path android:pathData="M307,24a7,7 0,1 0,-14,0a7,7 0,1 0,14,0" android:fillColor="@color/payung_deep" android:strokeColor="@color/payung_accent" android:strokeWidth="1.5"/>
+</vector>

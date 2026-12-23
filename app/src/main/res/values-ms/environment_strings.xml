@@ -1,0 +1,8 @@
+<resources>
+    <string name="environment_unavailable">Cuaca dan kualiti udara langsung tidak tersedia.</string>
+    <string name="environment_api_unavailable">Bacaan APIMS JAS tidak tersedia</string>
+    <string name="environment_api">APIMS JAS %1$d · %2$s</string>
+    <string name="environment_met_unavailable">Amaran MET tidak tersedia</string>
+    <string name="environment_no_warning">Tiada amaran MET aktif yang sepadan</string>
+    <string name="environment_summary">%1$s\n%2$s</string>
+</resources>

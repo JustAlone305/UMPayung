@@ -1,0 +1,8 @@
+<resources>
+    <string name="environment_unavailable">Live weather and air quality unavailable.</string>
+    <string name="environment_api_unavailable">DOE APIMS reading unavailable</string>
+    <string name="environment_api">DOE APIMS %1$d · %2$s</string>
+    <string name="environment_met_unavailable">MET warnings unavailable</string>
+    <string name="environment_no_warning">No matching active MET warning</string>
+    <string name="environment_summary">%1$s\n%2$s</string>
+</resources>

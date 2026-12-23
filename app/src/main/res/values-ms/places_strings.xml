@@ -1,0 +1,14 @@
+<resources>
+    <string name="saved_places">Tempat tersimpan</string>
+    <string name="place_name">Nama tempat</string>
+    <string name="save_map_point">Simpan titik pilihan</string>
+    <string name="choose_saved_place">Pilih tempat tersimpan</string>
+    <string name="place_saved">Tempat disimpan.</string>
+    <string name="place_error">Gagal mengemas kini tempat tersimpan.</string>
+    <string name="no_places">Belum ada tempat tersimpan.</string>
+    <string name="weather_links">Kemas kini rasmi cuaca dan jerebu</string>
+    <string name="alert_channel">Amaran keselamatan kampus</string>
+    <string name="enable_alerts">Dayakan amaran kampus</string>
+    <string name="alerts_ready">Amaran kampus didayakan.</string>
+    <string name="alerts_error">Gagal mendayakan amaran kampus.</string>
+</resources>

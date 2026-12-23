@@ -1,0 +1,41 @@
+<resources>
+    <string name="report_ai_suggestion">Suggested classification</string>
+    <string name="report_type_label">Hazard type</string>
+    <string name="report_severity_label">Severity</string>
+    <string name="report_description_hint">Describe the hazard</string>
+    <string name="report_use_location">Use current location</string>
+    <string name="report_select_photo">Choose photo</string>
+    <string name="report_photo_preview">Hazard photo preview</string>
+    <string name="report_submit_label">Submit report</string>
+    <string name="report_history_label">My reports</string>
+    <string name="report_uploading">Uploading report…</string>
+    <string name="report_sent">Report submitted.</string>
+    <string name="report_failed">Report could not be submitted. Check your connection and photo size.</string>
+    <string name="report_empty">No reports yet.</string>
+    <string name="report_load_failed">Could not load your reports.</string>
+    <string name="report_location_required">Choose a map point or use your current location.</string>
+    <string name="report_photo_required">Choose a photo before submitting.</string>
+    <string name="report_finding_location">Getting your location…</string>
+    <string-array name="hazard_types">
+        <item>Flood</item>
+        <item>Fallen or leaning tree</item>
+        <item>Blocked drain</item>
+        <item>Haze</item>
+    </string-array>
+    <string-array name="hazard_severities">
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
+    <string name="report_choose_map">Choose on map</string>
+    <string name="report_choose_hazard_point">Report a hazard at a point</string>
+    <string name="report_map_tap_hint">Tap where the hazard is. Pinch to zoom.</string>
+    <string name="report_confirm_map_point">Use this point</string>
+    <string name="report_map_location_selected">Map point selected · %1$.5f, %2$.5f</string>
+    <string name="report_current_location_selected">Current location selected · %1$.5f, %2$.5f</string>
+    <string name="report_location_permission">Allow precise location or choose a point on the map.</string>
+    <string name="report_location_unavailable">Could not get your location. Check device location settings or choose a point on the map.</string>
+    <string name="report_map_unavailable">Could not load the campus map. You can still use your current location.</string>
+    <string name="map_hazard_photo_loading">Loading report photo…</string>
+    <string name="map_hazard_photo_unavailable">Report photo unavailable.</string>
+</resources>

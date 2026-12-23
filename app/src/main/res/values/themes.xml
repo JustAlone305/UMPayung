@@ -1,9 +1,22 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.UMPayung" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <style name="Base.Theme.UMPayung" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/payung_primary</item>
+        <item name="colorOnPrimary">@color/payung_on_primary</item>
+        <item name="colorPrimaryContainer">@color/payung_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/payung_deep</item>
+        <item name="colorSecondary">@color/payung_primary</item>
+        <item name="colorSecondaryContainer">@color/payung_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/payung_deep</item>
+        <item name="colorSurface">@color/payung_surface</item>
+        <item name="colorOnSurface">@color/payung_ink</item>
+        <item name="colorOnSurfaceVariant">@color/payung_muted</item>
+        <item name="colorOutline">@color/payung_border</item>
+        <item name="colorOutlineVariant">@color/payung_border</item>
+        <item name="android:windowBackground">@color/payung_canvas</item>
+        <item name="android:colorBackground">@color/payung_canvas</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="materialButtonStyle">@style/PayungButton</item>
     </style>
-
     <style name="Theme.UMPayung" parent="Base.Theme.UMPayung" />
 </resources>

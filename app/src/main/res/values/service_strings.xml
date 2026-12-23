@@ -1,0 +1,36 @@
+<resources>
+    <string name="admin_hotspots">Past flood and tree incidents</string>
+    <string name="chat_question_hint">Ask about campus hazards</string>
+    <string name="chat_ask_label">Ask safety assistant</string>
+    <string name="chat_waiting">Preparing an answer…</string>
+    <string name="chat_unavailable">The safety assistant is unavailable. If you are in immediate danger, contact emergency services.</string>
+    <string name="admin_title">Incident queue</string>
+    <string name="admin_load_failed">Could not load incident information.</string>
+    <string name="admin_empty">No active incidents.</string>
+    <string name="admin_incident">%1$s · %2$s · Reports: %3$d\n%4$s · %5$s</string>
+    <string name="admin_view_photo">View photo</string>
+    <string name="admin_verify">Verify</string>
+    <string name="admin_dispatch">Dispatch</string>
+    <string name="admin_clear">Clear incident</string>
+    <string name="admin_update_failed">Could not update the incident.</string>
+    <string name="admin_reject">Reject</string>
+    <string name="admin_reject_title">Reject this report?</string>
+    <string name="admin_reject_warning">The report will be marked as rejected and removed from the review queue.</string>
+    <string name="admin_rejected_result">Report rejected.</string>
+    <string name="report_rejected">Rejected</string>
+    <string name="demo_student_view">Student mode</string>
+    <string name="demo_dispatcher_view">Dispatcher mode</string>
+    <string name="chat_live_example_label">Check flooding near KK4</string>
+    <string name="chat_live_example_question">Is KK4 flooded right now?</string>
+    <string name="chat_live_checking">Checking active verified reports…</string>
+    <string name="chat_live_unavailable">I couldn’t refresh the verified reports. I can’t confirm the current conditions.</string>
+    <string name="chat_live_place_needed">Which single campus place should I check? Try a college, gate, or faculty name, such as KK4.</string>
+    <string name="chat_live_any_hazard">Campus hazards</string>
+    <string name="chat_live_campus_scope">on the campus map</string>
+    <string name="chat_live_nearby_scope">within %1$d m of %2$s</string>
+    <string name="chat_live_result">%1$s · %2$s\nActive verified reports: %3$d\nMap checked at %4$s</string>
+    <string name="chat_live_last_update">Most recent report update: %1$s</string>
+    <string name="chat_live_no_confirmation">A hazard may still be unreported. This check only covers verified reports on the map.</string>
+    <string name="chat_live_reported_condition">These reports describe observed hazards. Conditions may have changed since they were reported.</string>
+    <string name="chat_flood_guidance">Stay clear of floodwater. Avoid walking or driving through it. Move to higher ground if you can do so safely and follow instructions from campus authorities. If you’re in immediate danger, contact emergency services. Report the location from a safe place.</string>
+</resources>

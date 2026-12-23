@@ -1,0 +1,31 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:fitsSystemWindows="true" android:background="@color/payung_canvas">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingTop="12dp" android:paddingBottom="20dp" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/payung_icon_tile" android:src="@drawable/ic_payung_shield" android:padding="9dp" android:importantForAccessibility="no"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:gravity="center_vertical" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungLabel" android:text="@string/payung_dispatcher" android:textAllCaps="true"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungTitle" android:text="@string/admin_title"/>
+            </LinearLayout>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="16dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/payung_hero" android:padding="14dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroLabel" android:text="@string/payung_ops" android:textAllCaps="true"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroTitle" android:text="@string/payung_admin_hero" android:layout_marginTop="4dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroBody" android:text="@string/payung_admin_priority" android:layout_marginTop="6dp"/>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="12dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/admin_active" android:layout_width="0dp" android:layout_height="48dp" style="@style/PayungSecondaryButton" android:text="@string/payung_active" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="4dp"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/admin_review" android:layout_width="0dp" android:layout_height="48dp" style="@style/PayungCardButton" android:text="@string/payung_needs_review" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="4dp" android:layout_marginStart="4dp"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/admin_dispatched" android:layout_width="0dp" android:layout_height="48dp" style="@style/PayungCardButton" android:text="@string/payung_dispatched" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="4dp" android:layout_marginStart="4dp"/>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="12dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/PayungSection" android:text="@string/payung_priority_queue" android:layout_weight="1"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/admin_hotspots" android:layout_width="wrap_content" android:layout_height="48dp" style="@style/PayungSecondaryButton" android:text="@string/admin_hotspots" android:textSize="12sp"/>
+        </LinearLayout>
+        <com.um.payung.ui.CampusMapView android:id="@+id/admin_hotspot_map" android:layout_width="match_parent" android:layout_height="280dp" android:layout_marginTop="8dp" android:visibility="gone" android:background="@drawable/payung_map_clip" android:clipToOutline="true" android:contentDescription="@string/admin_hotspots"/>
+        <TextView android:id="@+id/admin_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:accessibilityLiveRegion="polite" android:layout_marginVertical="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/admin_queue" android:orientation="vertical"/>
+    </LinearLayout>
+</ScrollView>

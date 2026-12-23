@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function campusMember() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower().matches('^[^@]+@(um[.]edu[.]my|siswa[.]um[.]edu[.]my)$');
+    }
+
+    function dispatcher() {
+      return campusMember() && request.auth.token.dispatcher == true;
+    }
+
+    match /environment/campus {
+      allow read: if true;
+    }
+
+    match /pendingFloodAreas/{reportId} {
+      allow read: if campusMember();
+    }
+
+    match /hazardReports/{reportId} {
+      allow read: if campusMember() && (
+        resource.data.status in ['Verified', 'Dispatched']
+        || resource.data.reporterId == request.auth.uid
+        || dispatcher()
+      );
+
+      allow create: if campusMember()
+        && request.resource.data.keys().hasOnly(['id', 'type', 'severity', 'status',
+          'description', 'latitude', 'longitude', 'timestamp', 'photoUrl',
+          'reportCount', 'reporterId', 'edgeId', 'updatedAt'])
+        && request.resource.data.id == reportId
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'Reported'
+        && request.resource.data.type in ['Flood', 'Fallen_tree', 'Blocked_drain', 'Haze']
+        && request.resource.data.timestamp is int
+        && request.resource.data.get('edgeId', null) == null
+        && request.resource.data.photoUrl == 'hazardPhotos/' + reportId
+        && getAfter(/databases/$(database)/documents/hazardPhotos/$(reportId)).data.owner == request.auth.uid
+        && request.resource.data.severity in ['Low', 'Medium', 'High']
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 1000
+        && request.resource.data.latitude is number
+        && request.resource.data.longitude is number
+        && request.resource.data.latitude >= -90 && request.resource.data.latitude <= 90
+        && request.resource.data.longitude >= -180 && request.resource.data.longitude <= 180
+        && request.resource.data.reportCount == 1;
+
+      allow update: if dispatcher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && (
+          (resource.data.status == 'Reported' && request.resource.data.status in ['Verified', 'Rejected'])
+          || (resource.data.status == 'Verified' && request.resource.data.status in ['Dispatched', 'Cleared'])
+          || (resource.data.status == 'Dispatched' && request.resource.data.status == 'Cleared')
+        );
+    }
+
+    match /users/{userId}/savedPlaces/{placeId} {
+      allow read, delete: if campusMember() && request.auth.uid == userId;
+      allow create, update: if campusMember() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'nodeId'])
+        && request.resource.data.nodeId == placeId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80;
+    }
+
+    match /users/{userId}/commutes/current {
+      function owner() {
+        return campusMember() && request.auth.uid == userId;
+      }
+
+      function validRoute() {
+        return request.resource.data.points is list
+          && request.resource.data.points.size() >= 2 && request.resource.data.points.size() <= 1000
+          && (!('token' in request.resource.data) || (
+            request.resource.data.token is string
+            && request.resource.data.token.size() > 0 && request.resource.data.token.size() < 10000
+          ));
+      }
+
+      allow read, delete: if owner();
+      allow create: if owner() && validRoute()
+        && request.resource.data.keys().hasOnly(['points', 'token']);
+      allow update: if owner() && validRoute()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points', 'token', 'blocked'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['blocked'])
+            || !('blocked' in request.resource.data));
+    }
+
+    match /hazardPhotos/{reportId} {
+      function activeReportPhoto() {
+        let report = get(/databases/$(database)/documents/hazardReports/$(reportId));
+        return report.data.status in ['Verified', 'Dispatched']
+          && report.data.reporterId == resource.data.owner
+          && report.data.photoUrl == 'hazardPhotos/' + reportId;
+      }
+
+      allow read: if campusMember()
+        && (resource.data.owner == request.auth.uid || dispatcher());
+      allow get: if campusMember() && activeReportPhoto();
+      allow create: if campusMember()
+        && request.resource.data.keys().hasOnly(['owner', 'jpeg'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.jpeg is bytes
+        && request.resource.data.jpeg.size() <= 400000
+        && getAfter(/databases/$(database)/documents/hazardReports/$(reportId)).data.reporterId == request.auth.uid;
+    }
+  }
+}

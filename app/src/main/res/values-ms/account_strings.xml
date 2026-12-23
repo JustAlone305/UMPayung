@@ -1,0 +1,14 @@
+<resources>
+    <string name="um_email">E-mel UM</string>
+    <string name="password">Kata laluan</string>
+    <string name="sign_in">Log masuk</string>
+    <string name="create_account">Cipta akaun</string>
+    <string name="refresh_verification">Semak pengesahan</string>
+    <string name="sign_out">Log keluar</string>
+    <string name="language">Bahasa</string>
+    <string name="verify_email">Buka pautan pengesahan dalam peti masuk UM, kemudian semak pengesahan di sini.</string>
+    <string name="account_required">Log masuk dengan e-mel UM yang disahkan untuk menggunakan perkhidmatan kampus.</string>
+    <string name="invalid_um_email">Gunakan alamat @um.edu.my atau @siswa.um.edu.my.</string>
+    <string name="account_error">Permintaan akaun gagal. Semak butiran dan sambungan anda.</string>
+    <string name="verification_send_error">E-mel pengesahan gagal dihantar. Cuba log masuk semula.</string>
+</resources>

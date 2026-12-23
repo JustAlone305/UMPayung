@@ -1,0 +1,14 @@
+<resources>
+    <string name="um_email">UM email</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="create_account">Create account</string>
+    <string name="refresh_verification">Check verification</string>
+    <string name="sign_out">Sign out</string>
+    <string name="language">Language</string>
+    <string name="verify_email">Open the verification link in your UM inbox, then check verification here.</string>
+    <string name="account_required">Sign in with a verified UM email to use campus services.</string>
+    <string name="invalid_um_email">Use an @um.edu.my or @siswa.um.edu.my address.</string>
+    <string name="account_error">Account request failed. Check your details and connection.</string>
+    <string name="verification_send_error">Verification email could not be sent. Try signing in again.</string>
+</resources>

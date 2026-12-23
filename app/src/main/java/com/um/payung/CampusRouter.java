@@ -3,11 +3,14 @@ package com.um.payung;
 import com.um.payung.models.CampusEdge;
 
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.Set;
 
 /**
  * Stand-alone router implementing Dijkstra's Algorithm for campus navigation.
@@ -74,6 +77,26 @@ public class CampusRouter {
         for (CampusEdge edge : edges) {
             addEdge(edge);
         }
+    }
+
+    public Set<String> largestConnectedNetwork() {
+        Set<String> visited = new HashSet<>();
+        Set<String> largest = Collections.emptySet();
+        for (String first : adjacencyList.keySet()) {
+            if (!visited.add(first)) continue;
+            Set<String> component = new HashSet<>();
+            ArrayDeque<String> remaining = new ArrayDeque<>();
+            remaining.add(first);
+            while (!remaining.isEmpty()) {
+                String node = remaining.removeFirst();
+                component.add(node);
+                for (CampusEdge edge : adjacencyList.getOrDefault(node, Collections.emptyList())) {
+                    if (visited.add(edge.getToNodeId())) remaining.addLast(edge.getToNodeId());
+                }
+            }
+            if (component.size() > largest.size()) largest = component;
+        }
+        return largest;
     }
 
     public void addEdge(CampusEdge edge) {
