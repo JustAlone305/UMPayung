@@ -1,4 +1,3 @@
-
 package com.um.payung;
 
 import android.app.Application;
@@ -13,7 +12,8 @@ public class AiDebugApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        Log.e("AI_SETUP", "AiDebugApplication started");
+
+        Log.d("AI_SETUP", "AiDebugApplication started");
 
         // Initialize Firebase
         FirebaseApp.initializeApp(this);
@@ -26,16 +26,29 @@ public class AiDebugApplication extends Application {
                 DebugAppCheckProviderFactory.getInstance()
         );
 
-        // Trigger a token request for testing
-
+        // Verify App Check configuration
         appCheck.getAppCheckToken(false)
                 .addOnSuccessListener(result -> {
 
                     Log.d("AI_SETUP", "App Check token obtained");
 
-                    // Run Gemini test after App Check succeeds
-                    //GeminiTest.runTest();
-                    //GeminiVisionTest.runTest(this);
+                    // Phase 1 tests
+                    // GeminiTest.runTest();
+                    // GeminiVisionTest.runTest(this);
+
+                    // Phase 2 hazard classification tests
+                    // HazardClassifierTest.runTest(this);
+                    // HazardClassifierTest.runUriTest(this);
+                    // HazardClassifierTest.runInvalidInputTest(this);
+
+                    // Phase 2 safety chatbot tests
+                    // SafetyChatbotEngineTest.runTest(this);
+                    // SafetyChatbotEngineTest.runGuardrailTest(this);
+                    // SafetyChatbotEngineTest.runMultilingualTest(this);
+                    // SafetyChatbotEngineTest.runInvalidInputTest(this);
+                    // SafetyChatbotEngineTest.runExceptionHandlingTest();
+                    // SafetyChatbotEngineTest.runSafetyBoundaryTest(this);
+                    // SafetyChatbotEngineTest.runFinalRegressionTest(this);
 
                 })
                 .addOnFailureListener(error ->

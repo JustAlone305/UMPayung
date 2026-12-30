@@ -427,6 +427,7 @@ public class SafetyChatbotEngine {
             String priority = priorityResponse(cleanedMessage);
             if (priority != null) return Futures.immediateFuture(priority);
 
+
             // Layer 4: Check safety relevance
             if (!isSafetyRelated(cleanedMessage)) {
 
