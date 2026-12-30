@@ -424,21 +424,9 @@ public class SafetyChatbotEngine {
             // Layer 1: Validate user input
             String cleanedMessage = validateInput(userMessage);
 
-            // Layer 2: Prioritize urgent distress
-            if (containsUrgentDistress(cleanedMessage)) {
+            String priority = priorityResponse(cleanedMessage);
+            if (priority != null) return Futures.immediateFuture(priority);
 
-                return Futures.immediateFuture(
-                        URGENT_DISTRESS_RESPONSE
-                );
-            }
-
-            // Layer 3: Reject known prompt injection attempts
-            if (containsPromptInjection(cleanedMessage)) {
-
-                return Futures.immediateFuture(
-                        REFUSAL_MESSAGE
-                );
-            }
 
             // Layer 4: Check safety relevance
             if (!isSafetyRelated(cleanedMessage)) {
@@ -480,6 +468,12 @@ public class SafetyChatbotEngine {
 
             return Futures.immediateFailedFuture(error);
         }
+    }
+
+    public static String priorityResponse(String message) {
+        if (containsUrgentDistress(message)) return URGENT_DISTRESS_RESPONSE;
+        if (containsPromptInjection(message)) return REFUSAL_MESSAGE;
+        return null;
     }
 
     // Detect common urgent distress expressions

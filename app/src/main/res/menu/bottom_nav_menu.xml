@@ -11,7 +11,7 @@
     <item
         android:id="@+id/navigation_chat"
         android:icon="@drawable/ic_nav_chat"
-        android:title="@string/nav_chat" />
+        android:title="@string/payung_safety" />
     <item
         android:id="@+id/navigation_profile"
         android:icon="@drawable/ic_nav_profile"

@@ -1,0 +1,36 @@
+<resources>
+    <string name="admin_hotspots">Sejarah insiden banjir dan pokok</string>
+    <string name="chat_question_hint">Tanya tentang bahaya di kampus</string>
+    <string name="chat_ask_label">Tanya pembantu keselamatan</string>
+    <string name="chat_waiting">Menyediakan jawapan…</string>
+    <string name="chat_unavailable">Pembantu keselamatan tidak tersedia. Jika anda dalam bahaya segera, hubungi perkhidmatan kecemasan.</string>
+    <string name="admin_title">Senarai insiden</string>
+    <string name="admin_load_failed">Gagal memuatkan maklumat insiden.</string>
+    <string name="admin_empty">Tiada insiden aktif.</string>
+    <string name="admin_incident">%1$s · %2$s · Laporan: %3$d\n%4$s · %5$s</string>
+    <string name="admin_view_photo">Lihat foto</string>
+    <string name="admin_verify">Sahkan</string>
+    <string name="admin_dispatch">Hantar pasukan</string>
+    <string name="admin_clear">Tutup insiden</string>
+    <string name="admin_update_failed">Gagal mengemas kini insiden.</string>
+    <string name="admin_reject">Tolak</string>
+    <string name="admin_reject_title">Tolak laporan ini?</string>
+    <string name="admin_reject_warning">Laporan akan ditandakan sebagai ditolak dan dikeluarkan daripada senarai semakan.</string>
+    <string name="admin_rejected_result">Laporan ditolak.</string>
+    <string name="report_rejected">Ditolak</string>
+    <string name="demo_student_view">Mod pelajar</string>
+    <string name="demo_dispatcher_view">Mod petugas</string>
+    <string name="chat_live_example_label">Semak banjir berhampiran KK4</string>
+    <string name="chat_live_example_question">Adakah KK4 banjir sekarang?</string>
+    <string name="chat_live_checking">Menyemak laporan aktif yang disahkan…</string>
+    <string name="chat_live_unavailable">Laporan yang disahkan tidak dapat dikemas kini. Keadaan semasa tidak dapat disahkan.</string>
+    <string name="chat_live_place_needed">Lokasi kampus mana yang patut disemak? Cuba nama kolej, pintu masuk atau fakulti seperti KK4.</string>
+    <string name="chat_live_any_hazard">Bahaya kampus</string>
+    <string name="chat_live_campus_scope">pada peta kampus</string>
+    <string name="chat_live_nearby_scope">dalam lingkungan %1$d m dari %2$s</string>
+    <string name="chat_live_result">%1$s · %2$s\nLaporan aktif yang disahkan: %3$d\nPeta disemak pada %4$s</string>
+    <string name="chat_live_last_update">Laporan terakhir dikemas kini: %1$s</string>
+    <string name="chat_live_no_confirmation">Bahaya mungkin belum dilaporkan. Semakan ini hanya merangkumi laporan yang disahkan pada peta.</string>
+    <string name="chat_live_reported_condition">Laporan ini menerangkan bahaya yang diperhatikan. Keadaan mungkin telah berubah sejak dilaporkan.</string>
+    <string name="chat_flood_guidance">Jauhi air banjir. Elakkan berjalan atau memandu merentasinya. Pergi ke tempat yang lebih tinggi jika selamat dan ikut arahan pihak berkuasa kampus. Jika anda dalam bahaya segera, hubungi perkhidmatan kecemasan. Laporkan lokasi dari tempat yang selamat.</string>
+</resources>

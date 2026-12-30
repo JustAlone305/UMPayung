@@ -44,3 +44,7 @@ Thumbs.db
 # External native build folder
 .externalNativeBuild
 .cxx/
+
+# Firebase Functions dependencies
+/functions/node_modules/
+/functions/.env*

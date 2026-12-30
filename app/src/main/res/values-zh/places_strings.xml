@@ -1,0 +1,14 @@
+<resources>
+    <string name="saved_places">已保存地点</string>
+    <string name="place_name">地点名称</string>
+    <string name="save_map_point">保存所选地点</string>
+    <string name="choose_saved_place">选择已保存地点</string>
+    <string name="place_saved">地点已保存。</string>
+    <string name="place_error">无法更新已保存地点。</string>
+    <string name="no_places">暂无已保存地点。</string>
+    <string name="weather_links">官方天气和烟霾动态</string>
+    <string name="alert_channel">校园安全警报</string>
+    <string name="enable_alerts">启用校园警报</string>
+    <string name="alerts_ready">校园警报已启用。</string>
+    <string name="alerts_error">无法启用校园警报。</string>
+</resources>

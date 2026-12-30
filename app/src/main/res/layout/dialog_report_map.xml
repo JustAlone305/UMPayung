@@ -1,0 +1,49 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/report_map_tap_hint"
+        android:textAppearance="@style/PayungBody" />
+
+    <FrameLayout
+        android:id="@+id/report_picker_frame"
+        android:layout_width="match_parent"
+        android:layout_height="360dp"
+        android:background="@drawable/payung_map_clip"
+        android:clipToOutline="true">
+
+        <com.um.payung.ui.CampusMapView
+            android:id="@+id/report_picker_map"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/report_map_tap_hint" />
+
+        <TextView
+            android:id="@+id/report_picker_attribution"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/payung_white_pill"
+            android:focusable="true"
+            android:paddingHorizontal="5dp"
+            android:paddingVertical="3dp"
+            android:text="@string/map_attribution"
+            android:textAppearance="@style/PayungBody"
+            android:textSize="10sp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/report_picker_selection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:accessibilityLiveRegion="polite"
+        android:textAppearance="@style/PayungBody"
+        android:visibility="gone" />
+</LinearLayout>

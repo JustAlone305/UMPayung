@@ -1,15 +1,39 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp">
-
-    <TextView
-        android:id="@+id/text_chat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/placeholder_chat"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-</FrameLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/payung_canvas">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingTop="12dp" android:paddingBottom="20dp" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/payung_icon_tile" android:src="@drawable/ic_payung_shield" android:padding="9dp" android:importantForAccessibility="no"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:gravity="center_vertical" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungLabel" android:text="@string/payung_safety_guidance" android:textAllCaps="true"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungTitle" android:text="@string/title_chat"/>
+            </LinearLayout>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="16dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/payung_hero" android:padding="14dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroLabel" android:text="@string/payung_safety_guidance" android:textAllCaps="true"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroTitle" android:text="@string/payung_chat_hero" android:layout_marginTop="4dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungHeroBody" android:text="@string/payung_chat_scope" android:layout_marginTop="6dp"/>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="12dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/payung_tinted_card" android:padding="14dp" android:id="@+id/chat_prompt_card" android:visibility="gone" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungLabel" android:text="@string/payung_chat_you" android:textAllCaps="true"/>
+            <TextView android:id="@+id/chat_prompt_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungSection" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/payung_card" android:padding="14dp" android:id="@+id/chat_reply_card" android:visibility="gone" android:layout_marginTop="10dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungLabel" android:text="@string/title_chat" android:textAllCaps="true"/>
+            <TextView android:id="@+id/chat_answer" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungBody" android:layout_marginTop="6dp" android:accessibilityLiveRegion="polite" android:textIsSelectable="true"/>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="12dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/PayungSection" android:text="@string/payung_chat_prompts"/>
+        <Space android:layout_width="match_parent" android:layout_height="6dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/chat_storm" android:layout_width="0dp" android:layout_height="48dp" style="@style/PayungSecondaryButton" android:text="@string/payung_chat_storm" android:layout_weight="1"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/chat_haze" android:layout_width="0dp" android:layout_height="48dp" style="@style/PayungSecondaryButton" android:text="@string/payung_chat_haze" android:layout_weight="1" android:layout_marginStart="8dp"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/chat_live_example" android:layout_width="match_parent" android:layout_height="48dp" style="@style/PayungSecondaryButton" android:text="@string/chat_live_example_label" android:layout_marginTop="8dp"/>
+        <Space android:layout_width="match_parent" android:layout_height="12dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <EditText android:id="@+id/chat_question" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/PayungField" android:hint="@string/chat_question_hint" android:inputType="textMultiLine|textCapSentences" android:layout_weight="1" android:maxLength="1000" android:maxLines="4"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/chat_ask" android:layout_width="48dp" android:layout_height="48dp" style="@style/PayungButton" app:icon="@drawable/ic_payung_send" android:minWidth="48dp" android:padding="0dp" app:iconPadding="0dp" app:iconGravity="textStart" app:iconTint="@color/payung_on_primary" android:layout_marginStart="8dp" android:contentDescription="@string/chat_ask_label"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

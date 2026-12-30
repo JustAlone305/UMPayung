@@ -1,0 +1,84 @@
+<resources>
+    <color name="payung_canvas">#F4F7FC</color>
+    <color name="payung_surface">#FFFFFF</color>
+    <color name="payung_primary">#214FAD</color>
+    <color name="payung_deep">#142A52</color>
+    <color name="payung_primary_container">#DFEAFE</color>
+    <color name="payung_hero_line">#45669C</color>
+    <color name="payung_accent">#B1CBFF</color>
+    <color name="payung_ink">#172743</color>
+    <color name="payung_muted">#50617A</color>
+    <color name="payung_border">#D8E1EF</color>
+    <color name="payung_inverse_muted">#CADAF4</color>
+    <color name="payung_flood_ink">#A51C2C</color>
+    <color name="payung_amber_surface">#FFF0D5</color>
+    <color name="payung_amber_ink">#6A4918</color>
+    <color name="payung_on_primary">#FFFFFF</color>
+    <style name="PayungTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/payung_ink</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="PayungSection" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/payung_ink</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="PayungLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/payung_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.10</item>
+    </style>
+    <style name="PayungBody" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/payung_muted</item>
+    </style>
+    <style name="PayungHeroTitle" parent="PayungTitle">
+        <item name="android:textColor">@color/payung_on_primary</item>
+    </style>
+    <style name="PayungHeroBody" parent="PayungBody">
+        <item name="android:textColor">@color/payung_inverse_muted</item>
+    </style>
+    <style name="PayungHeroLabel" parent="PayungLabel">
+        <item name="android:textColor">@color/payung_inverse_muted</item>
+    </style>
+    <style name="PayungButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+    <style name="PayungSecondaryButton" parent="PayungButton">
+        <item name="backgroundTint">@color/payung_primary_container</item>
+        <item name="android:textColor">@color/payung_primary</item>
+    </style>
+    <style name="PayungCardButton" parent="PayungButton">
+        <item name="backgroundTint">@color/payung_surface</item>
+        <item name="android:textColor">@color/payung_ink</item>
+        <item name="strokeColor">@color/payung_border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="iconTint">@color/payung_primary</item>
+    </style>
+    <style name="PayungIconButton" parent="PayungSecondaryButton">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+    <style name="PayungField" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/payung_card</item>
+        <item name="android:textColor">@color/payung_ink</item>
+        <item name="android:textColorHint">@color/payung_muted</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="PayungNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/payung_primary_container</item>
+        <item name="android:width">56dp</item>
+        <item name="android:height">30dp</item>
+    </style>
+</resources>

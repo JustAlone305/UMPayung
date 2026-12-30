@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "123456789000",
-    "project_id": "umpayung-dev",
-    "storage_bucket": "umpayung-dev.appspot.com"
+    "project_number": "177231301283",
+    "project_id": "um-payung",
+    "storage_bucket": "um-payung.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:123456789000:android:1234567890abcdef",
+        "mobilesdk_app_id": "1:177231301283:android:18dec17143e1533c7dcd16",
         "android_client_info": {
           "package_name": "com.um.payung"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDummyKeyForLocalFrontendDev12345"
+          "current_key": "AIzaSyD2j3j9F0QgT84Uu_rAiAXtUl2RnFQc7Ck"
         }
       ],
       "services": {

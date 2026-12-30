@@ -4,7 +4,7 @@ public class HazardReport {
     private String id;
     private String type;        // Flood / Fallen_tree / Blocked_drain / Haze
     private String severity;    // Low / Medium / High
-    private String status;      // Reported / Verified / Cleared
+    private String status;      // Reported / Verified / Dispatched / Cleared / Rejected / Merged
     private String description;
     private double latitude;
     private double longitude;

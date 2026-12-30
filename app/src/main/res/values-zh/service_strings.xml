@@ -1,0 +1,36 @@
+<resources>
+    <string name="admin_hotspots">历史积水与树木险情</string>
+    <string name="chat_question_hint">询问校园险情</string>
+    <string name="chat_ask_label">询问安全助手</string>
+    <string name="chat_waiting">正在准备答复…</string>
+    <string name="chat_unavailable">安全助手暂不可用。如遇紧急危险，请联系紧急救援服务。</string>
+    <string name="admin_title">险情队列</string>
+    <string name="admin_load_failed">无法加载险情信息。</string>
+    <string name="admin_empty">暂无活动险情。</string>
+    <string name="admin_incident">%1$s · %2$s · 报告数：%3$d\n%4$s · %5$s</string>
+    <string name="admin_view_photo">查看照片</string>
+    <string name="admin_verify">核实</string>
+    <string name="admin_dispatch">派遣</string>
+    <string name="admin_clear">解除险情</string>
+    <string name="admin_update_failed">无法更新险情。</string>
+    <string name="admin_reject">驳回</string>
+    <string name="admin_reject_title">驳回这份报告？</string>
+    <string name="admin_reject_warning">报告将被标记为已驳回，并从待审核列表中移除。</string>
+    <string name="admin_rejected_result">报告已驳回。</string>
+    <string name="report_rejected">已驳回</string>
+    <string name="demo_student_view">学生模式</string>
+    <string name="demo_dispatcher_view">调度员模式</string>
+    <string name="chat_live_example_label">查询 KK4 附近的洪水</string>
+    <string name="chat_live_example_question">KK4 现在淹水了吗？</string>
+    <string name="chat_live_checking">正在查询已核实且仍有效的报告…</string>
+    <string name="chat_live_unavailable">无法刷新已核实的报告，因此无法确认当前情况。</string>
+    <string name="chat_live_place_needed">要查询哪个校园地点？请输入一个宿舍、校门或学院名称，例如 KK4。</string>
+    <string name="chat_live_any_hazard">校园险情</string>
+    <string name="chat_live_campus_scope">校园地图上</string>
+    <string name="chat_live_nearby_scope">%2$s 周边 %1$d 米内</string>
+    <string name="chat_live_result">%1$s · %2$s\n已核实且仍有效的报告：%3$d\n地图查询时间：%4$s</string>
+    <string name="chat_live_last_update">最近一次报告更新：%1$s</string>
+    <string name="chat_live_no_confirmation">险情可能尚未上报。此查询仅涵盖地图上已核实的报告。</string>
+    <string name="chat_live_reported_condition">这些报告记录了已观察到的险情。情况可能已发生变化。</string>
+    <string name="chat_flood_guidance">远离洪水，切勿涉水步行或驾车。若能安全转移，请前往地势较高的地点并遵循校方指示。如有紧急危险，请立即联系紧急救援服务。从安全地点报告险情位置。</string>
+</resources>

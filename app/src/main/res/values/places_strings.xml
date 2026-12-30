@@ -1,0 +1,14 @@
+<resources>
+    <string name="saved_places">Saved places</string>
+    <string name="place_name">Place name</string>
+    <string name="save_map_point">Save selected point</string>
+    <string name="choose_saved_place">Choose saved place</string>
+    <string name="place_saved">Place saved.</string>
+    <string name="place_error">Could not update saved places.</string>
+    <string name="no_places">No saved places yet.</string>
+    <string name="weather_links">Official weather and haze updates</string>
+    <string name="alert_channel">Campus safety alerts</string>
+    <string name="enable_alerts">Enable campus alerts</string>
+    <string name="alerts_ready">Campus alerts enabled.</string>
+    <string name="alerts_error">Could not enable campus alerts.</string>
+</resources>

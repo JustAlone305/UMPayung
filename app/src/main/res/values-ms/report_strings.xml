@@ -1,0 +1,41 @@
+<resources>
+    <string name="report_ai_suggestion">Pengelasan yang dicadangkan</string>
+    <string name="report_type_label">Jenis bahaya</string>
+    <string name="report_severity_label">Tahap bahaya</string>
+    <string name="report_description_hint">Terangkan bahaya</string>
+    <string name="report_use_location">Gunakan lokasi semasa</string>
+    <string name="report_select_photo">Pilih foto</string>
+    <string name="report_photo_preview">Pratonton foto bahaya</string>
+    <string name="report_submit_label">Hantar laporan</string>
+    <string name="report_history_label">Laporan saya</string>
+    <string name="report_uploading">Memuat naik laporan…</string>
+    <string name="report_sent">Laporan dihantar.</string>
+    <string name="report_failed">Laporan gagal dihantar. Semak sambungan dan saiz foto.</string>
+    <string name="report_empty">Belum ada laporan.</string>
+    <string name="report_load_failed">Gagal memuatkan laporan.</string>
+    <string name="report_location_required">Pilih titik pada peta atau gunakan lokasi semasa.</string>
+    <string name="report_photo_required">Pilih foto sebelum menghantar.</string>
+    <string name="report_finding_location">Mendapatkan lokasi…</string>
+    <string-array name="hazard_types">
+        <item>Banjir</item>
+        <item>Pokok tumbang atau condong</item>
+        <item>Longkang tersumbat</item>
+        <item>Jerebu</item>
+    </string-array>
+    <string-array name="hazard_severities">
+        <item>Rendah</item>
+        <item>Sederhana</item>
+        <item>Tinggi</item>
+    </string-array>
+    <string name="report_choose_map">Pilih pada peta</string>
+    <string name="report_choose_hazard_point">Laporkan bahaya di suatu lokasi</string>
+    <string name="report_map_tap_hint">Ketik lokasi bahaya. Cubit untuk zum.</string>
+    <string name="report_confirm_map_point">Gunakan titik ini</string>
+    <string name="report_map_location_selected">Titik peta dipilih · %1$.5f, %2$.5f</string>
+    <string name="report_current_location_selected">Lokasi semasa dipilih · %1$.5f, %2$.5f</string>
+    <string name="report_location_permission">Benarkan lokasi tepat atau pilih titik pada peta.</string>
+    <string name="report_location_unavailable">Lokasi tidak dapat diperoleh. Semak tetapan lokasi peranti atau pilih titik pada peta.</string>
+    <string name="report_map_unavailable">Peta kampus tidak dapat dimuatkan. Anda masih boleh menggunakan lokasi semasa.</string>
+    <string name="map_hazard_photo_loading">Memuatkan foto laporan…</string>
+    <string name="map_hazard_photo_unavailable">Foto laporan tidak tersedia.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="environment_unavailable">实时天气和空气质量数据不可用。</string>
+    <string name="environment_api_unavailable">DOE APIMS 读数不可用</string>
+    <string name="environment_api">DOE APIMS %1$d · %2$s</string>
+    <string name="environment_met_unavailable">MET 预警不可用</string>
+    <string name="environment_no_warning">暂无匹配的 MET 有效预警</string>
+    <string name="environment_summary">%1$s\n%2$s</string>
+</resources>
